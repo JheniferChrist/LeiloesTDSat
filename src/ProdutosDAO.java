@@ -49,8 +49,35 @@ public class ProdutosDAO {
         }
     }
 
+    /**
+     * Busca todos os produtos cadastrados na tabela produtos, em ordem de ID.
+     * @return lista de produtos (vazia se não houver produtos ou se houver erro)
+     */
     public ArrayList<ProdutosDTO> listarProdutos(){
 
+        listagem = new ArrayList<>();
+        conn = new conectaDAO().connectDB();
+        if (conn == null) {
+            return listagem;
+        }
+
+        String sql = "SELECT id, nome, valor, status FROM produtos ORDER BY id";
+        try {
+            prep = conn.prepareStatement(sql);
+            resultset = prep.executeQuery();
+            while (resultset.next()) {
+                ProdutosDTO produto = new ProdutosDTO();
+                produto.setId(resultset.getInt("id"));
+                produto.setNome(resultset.getString("nome"));
+                produto.setValor(resultset.getInt("valor"));
+                produto.setStatus(resultset.getString("status"));
+                listagem.add(produto);
+            }
+        } catch (SQLException erro) {
+            JOptionPane.showMessageDialog(null, "Erro ao listar os produtos: " + erro.getMessage());
+        } finally {
+            fecharConexao();
+        }
         return listagem;
     }
 
