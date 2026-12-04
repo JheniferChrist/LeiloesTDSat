@@ -23,11 +23,15 @@ public class ProdutosDAO {
     ResultSet resultset;
     ArrayList<ProdutosDTO> listagem = new ArrayList<>();
 
-    public void cadastrarProduto (ProdutosDTO produto){
+    /**
+     * Grava o produto na tabela produtos.
+     * @return true se o produto foi cadastrado; false se houve erro
+     */
+    public boolean cadastrarProduto (ProdutosDTO produto){
 
         conn = new conectaDAO().connectDB();
         if (conn == null) {
-            return;
+            return false;
         }
 
         String sql = "INSERT INTO produtos (nome, valor, status) VALUES (?, ?, ?)";
@@ -36,9 +40,10 @@ public class ProdutosDAO {
             prep.setString(1, produto.getNome());
             prep.setInt(2, produto.getValor());
             prep.setString(3, produto.getStatus());
-            prep.executeUpdate();
+            return prep.executeUpdate() == 1;
         } catch (SQLException erro) {
-            JOptionPane.showMessageDialog(null, "Erro ao cadastrar o produto: " + erro.getMessage());
+            System.err.println("Erro ao cadastrar o produto: " + erro.getMessage());
+            return false;
         } finally {
             fecharConexao();
         }
