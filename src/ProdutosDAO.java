@@ -81,6 +81,64 @@ public class ProdutosDAO {
         return listagem;
     }
 
+    /**
+     * Busca no banco apenas os produtos com status "Vendido", em ordem de ID.
+     * @return lista de produtos vendidos (vazia se não houver vendas ou se houver erro)
+     */
+    public ArrayList<ProdutosDTO> listarProdutosVendidos(){
+
+        ArrayList<ProdutosDTO> vendidos = new ArrayList<>();
+        conn = new conectaDAO().connectDB();
+        if (conn == null) {
+            return vendidos;
+        }
+
+        String sql = "SELECT id, nome, valor, status FROM produtos WHERE status = 'Vendido' ORDER BY id";
+        try {
+            prep = conn.prepareStatement(sql);
+            resultset = prep.executeQuery();
+            while (resultset.next()) {
+                ProdutosDTO produto = new ProdutosDTO();
+                produto.setId(resultset.getInt("id"));
+                produto.setNome(resultset.getString("nome"));
+                produto.setValor(resultset.getInt("valor"));
+                produto.setStatus(resultset.getString("status"));
+                vendidos.add(produto);
+            }
+        } catch (SQLException erro) {
+            JOptionPane.showMessageDialog(null, "Erro ao listar os produtos vendidos: " + erro.getMessage());
+        } finally {
+            fecharConexao();
+        }
+        return vendidos;
+    }
+
+    /**
+     * Vende um produto: muda o status dele para "Vendido".
+     * Só altera produtos que existem e que ainda não foram vendidos.
+     * @param id ID do produto
+     * @return true se o produto foi vendido; false se não existe, já estava vendido ou houve erro
+     */
+    public boolean venderProduto(int id){
+
+        conn = new conectaDAO().connectDB();
+        if (conn == null) {
+            return false;
+        }
+
+        String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ? AND status <> 'Vendido'";
+        try {
+            prep = conn.prepareStatement(sql);
+            prep.setInt(1, id);
+            return prep.executeUpdate() == 1;
+        } catch (SQLException erro) {
+            System.err.println("Erro ao vender o produto: " + erro.getMessage());
+            return false;
+        } finally {
+            fecharConexao();
+        }
+    }
+
     private void fecharConexao() {
         try {
             if (resultset != null) {
