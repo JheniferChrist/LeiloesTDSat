@@ -27,7 +27,7 @@ CREATE TABLE `produtos` (
 
 LOCK TABLES `produtos` WRITE;
 /*!40000 ALTER TABLE `produtos` DISABLE KEYS */;
-INSERT INTO `produtos` VALUES (2,'PS4',1500,'Vendido'),(3,'Xbox 360',800,'Vendido'),(4,'Iphone 12',4800,'Vendido'),(5,'PS2',400,'A Venda'),(6,'Nintendo Switch',2200,'A Venda'),(10,'Bicicleta Caloi Elite',950,'A Venda'),(11,'Notebook Dell Inspiron',3200,'A Venda');
+INSERT INTO `produtos` VALUES (2,'PS4',1500,'Vendido'),(3,'Xbox 360',800,'Vendido'),(4,'Iphone 12',4800,'Vendido'),(5,'PS2',400,'Vendido'),(6,'Nintendo Switch',2200,'Vendido'),(10,'Bicicleta Caloi Elite',950,'Vendido'),(11,'Notebook Dell Inspiron',3200,'A Venda');
 /*!40000 ALTER TABLE `produtos` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

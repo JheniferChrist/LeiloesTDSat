@@ -4,10 +4,11 @@
 
 O **LeiloesTDSat** é um sistema desktop para uma casa de leilões organizar os produtos que coloca à venda. O projeto está em desenvolvimento.
 
-O sistema tem duas telas:
+O sistema tem três telas:
 
 - **Cadastro de produtos** (tela principal): recebe o nome e o valor de um novo produto para o leilão.
 - **Lista de produtos:** mostra os produtos cadastrados (ID, nome, valor e status), permite vender um produto pelo ID e consultar as vendas.
+- **Vendas:** mostra apenas os produtos vendidos.
 
 Cada produto tem um status: **A Venda** ou **Vendido**. Os dados ficam na tabela `produtos` do banco MySQL `uc11`.
 
@@ -20,7 +21,8 @@ Cada produto tem um status: **A Venda** ou **Vendido**. Os dados ficam na tabela
 | Mensagem informando se o cadastro foi realizado com sucesso ou não | Pronta |
 | Validação do nome e do valor antes de salvar | Pronta |
 | Listagem de todos os produtos cadastrados na tela de listagem | Pronta |
-| Vender produto e consultar vendas | Próximas etapas |
+| Vender: o botão Vender da listagem muda o status do produto para "Vendido" | Pronta |
+| Tela de Vendas (`vendasVIEW`), aberta pelo botão Consultar Vendas, com apenas os itens vendidos | Pronta |
 
 ## Tecnologias utilizadas
 
